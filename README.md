@@ -39,3 +39,14 @@ Submit `https://yourdomain.com/sitemap.xml` in Google Search Console after launc
 
 ## Edit content
 Everything is in `src/index.html`. `<x-img id="UNSPLASH-PHOTO-ID">` tags turn into responsive images at build.
+
+## Deploy on GitHub Pages
+1. Create an empty repo on GitHub, then from this folder:
+   `git remote add origin https://github.com/<you>/<repo>.git && git branch -M main && git push -u origin main --tags`
+2. Repo → Settings → Pages → Source: **GitHub Actions**. Every push to `main` now builds and deploys.
+3. Custom domain: run `bash scripts/set-domain.sh https://www.yourdomain.com` (writes `CNAME` into the build), push,
+   add the domain under Settings → Pages, point DNS at GitHub (CNAME `www` → `<you>.github.io`), tick **Enforce HTTPS**.
+4. Rollback: Actions → "Deploy to GitHub Pages" → Run workflow → enter a release tag (`git tag` lists them).
+   Or `git revert <commit> && git push`.
+Note: GitHub Pages ignores `_headers`/`.htaccess`, so the CSP and referrer policy ship as meta tags instead.
+It can't send HSTS, X-Frame-Options or nosniff headers. For those, put Cloudflare (free) in front of the domain.

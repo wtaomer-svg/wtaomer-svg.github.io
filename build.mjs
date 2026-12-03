@@ -6,6 +6,10 @@ const SITE = cfg.siteUrl.replace(/\/$/, ''); const now = new Date();
 const DATE = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 if (cfg.bookingUrl && !/^https:\/\/calendar\.google\.com\/calendar\/appointments\//.test(cfg.bookingUrl)) throw new Error('bookingUrl must be a Google Calendar appointment schedule link');
 fs.rmSync('dist', { recursive: true, force: true }); fs.cpSync('src', 'dist', { recursive: true });
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self' https://videos.pexels.com; connect-src 'self' https://formsubmit.co; frame-src https://calendar.google.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests";
+fs.writeFileSync('dist/.nojekyll', '');
+const host = new URL(SITE).hostname;
+if (!/\.example$|github\.io$/.test(host)) fs.writeFileSync('dist/CNAME', host + '\n');
 const hash = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 10);
 // CSS + JS minify and fingerprint (lets /assets/* be cached forever; a new deploy gets new names)
 const map = {};
@@ -25,6 +29,7 @@ for (const f of ['index.html', 'privacy.html', '404.html', 'robots.txt', 'sitema
   for (const [k, v] of Object.entries(map)) s = s.replaceAll(k, v);
   if (f.endsWith('.html')) {
     if (f !== '404.html') s = s.replace(/(href|src)="\/(assets|favicon|site\.webmanifest|privacy\.html)/g, '$1="$2');
+    s = s.replace('<meta charset="utf-8">', `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin">`);
     s = ximg(s).replace('data-booking-url=""', `data-booking-url="${cfg.bookingUrl || ''}"`);
     s = await minify(s, { collapseWhitespace: true, conservativeCollapse: true, removeComments: true, minifyJS: false, removeRedundantAttributes: true });
   }
