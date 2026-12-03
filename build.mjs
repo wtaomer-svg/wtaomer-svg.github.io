@@ -24,6 +24,7 @@ for (const f of ['index.html', 'privacy.html', '404.html', 'robots.txt', 'sitema
   let s = fs.readFileSync(`dist/${f}`, 'utf8').replaceAll('%%SITE%%', SITE).replaceAll('%%DATE%%', DATE);
   for (const [k, v] of Object.entries(map)) s = s.replaceAll(k, v);
   if (f.endsWith('.html')) {
+    if (f !== '404.html') s = s.replace(/(href|src)="\/(assets|favicon|site\.webmanifest|privacy\.html)/g, '$1="$2');
     s = ximg(s).replace('data-booking-url=""', `data-booking-url="${cfg.bookingUrl || ''}"`);
     s = await minify(s, { collapseWhitespace: true, conservativeCollapse: true, removeComments: true, minifyJS: false, removeRedundantAttributes: true });
   }

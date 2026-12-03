@@ -7,6 +7,7 @@ LAYOUT: cofounder-style big headlines, numbered stages, sticky storytelling, gen
 */
 :root{--bg:#f5f4f0;--paper:#fff;--ink:#0b0b0c;--mute:#5d5d63;--line:#e3e1da;--acc:#2b4dff;--acc2:#e8ecff;--good:#12a150;--warn:#e0a100;--bad:#e5484d;--r:22px;--ease:cubic-bezier(.2,.7,.1,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
