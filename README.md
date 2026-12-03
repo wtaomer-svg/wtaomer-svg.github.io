@@ -5,7 +5,7 @@ Photos load from Unsplash's CDN (auto WebP/AVIF, responsive sizes) and video fro
 
 ## Set it up (5 minutes)
 1. `npm install`
-2. Set your domain: `bash scripts/set-domain.sh https://www.yourdomain.com`
+2. Set your domain: `npm run domain -- https://www.yourdomain.com`
 3. Booking calendar: in Google Calendar (signed in as wtaomer@gmail.com) → Create → Appointment schedule →
    30 min, your hours, Google Meet on → Save → "Open booking page" → copy the link
    (looks like `https://calendar.google.com/calendar/appointments/schedules/AcZssZ...`).
@@ -18,12 +18,12 @@ Photos load from Unsplash's CDN (auto WebP/AVIF, responsive sizes) and video fro
 
 ## Deploy
 Upload `dist/` to Cloudflare Pages, Netlify (both read `_headers`) or any Apache/cPanel host (reads `.htaccess`).
-Cloudflare Pages: `DEPLOY_CMD="npx wrangler pages deploy dist --project-name omer-farooq" npm run release`
+Cloudflare Pages: `npm run release, then npx wrangler pages deploy dist --project-name omer-farooq`
 
 ## Releases and rollback
 - `npm run release` builds, snapshots `dist/` to `releases/<tag>.tar.gz`, commits and git-tags it.
 - `npm run rollback` restores the previous release into `dist/` (and redeploys if DEPLOY_CMD is set).
-- `bash scripts/rollback.sh --list` / `bash scripts/rollback.sh <tag>` for a specific one.
+- `npm run rollback -- --list` / `npm run rollback -- <tag>` for a specific one.
 - Cloudflare Pages and Netlify also keep every deploy with one-click rollback in their dashboards.
 
 ## Security
@@ -44,7 +44,7 @@ Everything is in `src/index.html`. `<x-img id="UNSPLASH-PHOTO-ID">` tags turn in
 1. Create an empty repo on GitHub, then from this folder:
    `git remote add origin https://github.com/<you>/<repo>.git && git branch -M main && git push -u origin main --tags`
 2. Repo → Settings → Pages → Source: **GitHub Actions**. Every push to `main` now builds and deploys.
-3. Custom domain: run `bash scripts/set-domain.sh https://www.yourdomain.com` (writes `CNAME` into the build), push,
+3. Custom domain: run `npm run domain -- https://www.yourdomain.com` (writes `CNAME` into the build), push,
    add the domain under Settings → Pages, point DNS at GitHub (CNAME `www` → `<you>.github.io`), tick **Enforce HTTPS**.
 4. Rollback: Actions → "Deploy to GitHub Pages" → Run workflow → enter a release tag (`git tag` lists them).
    Or `git revert <commit> && git push`.
