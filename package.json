@@ -1,0 +1,20 @@
+{
+  "name": "omer-site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "release": "bash scripts/release.sh",
+    "rollback": "bash scripts/rollback.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@fontsource/roboto": "^5.1.0",
+    "esbuild": "^0.24.0",
+    "html-minifier-terser": "^7.2.0"
+  },
+  "type": "module"
+}
